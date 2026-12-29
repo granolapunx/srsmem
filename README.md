@@ -139,6 +139,13 @@ See [`docs/methodology.md`](docs/methodology.md) for the full `srsmem-record/v1`
 
 ## Empirical evaluation
 
+### Key findings
+
+- **Frontier parity at 10×–48× lower cost:** Across 8-step security and software-engineering workflows (Study 1) and 6-step post-cutoff public security audits (Study 3), a low-cost model (`deepseek-v4.1-flash`) backed by `srsmem` matched or slightly edged a frontier reasoning model maintaining Markdown (`97.5%` vs. `97.5%` and `96.25%` vs. `95.0%` critical-fact recall; `20/20` stale-prior overrides) at **10×–48× lower imputed token cost**, with `0` dangerous false-safe approvals and `0` fabrications on unanswerable traps.
+- **Zero-LLM deterministic briefs beat frontier LLM summaries and raw JSON:** On a sealed held-out security engagement (Study 2), the 3.3 KB deterministic brief compressed the 39.6 KB record **12×**, reached `100%` critical-fact recall (`50/50`) and resolved `10/10` SQLite-only details via live read-only lookups—outperforming both a length-matched frontier LLM summary (`94%`) and raw JSON (`92%`) at `$0.005`/run vs. `$0.28` amortized summarization cost.
+- **Free-form Markdown fails through bloat, drift, and reasoning blowups:** On clean short runs Markdown stayed safe, but it broke the 6.5 KB budget on `19/20` 8-step runs and `10/10` post-cutoff runs (peaking at `31,565 / 32,000` output tokens); on an organically drifting multi-day engagement (Test 13, after removing four harness confounds), clean recall fell to `30.7%` vs. `98.8%` on the brief with `4.24×` higher reasoning-token usage and `8` completion-cap blowups.
+- **Structured write gates carry real engineering tradeoffs:** Updating a gated SQLite store costs roughly `2×` more than editing Markdown on the same low-cost model (`$0.049` vs. `$0.023`/chain in Study 1) and surfaced two `v0.2.0` rough edges—missing chain-update support (`33/40` vs. `37/40` next-step action precision in Study 3 due to step-1 chain-ID collisions) and uncapped active corrections (`2/10` Study 3 briefs over `6.65 KB`).
+
 **Model-mix disclosure.** The public package, my private reference toolkit, initial baseline answerer/judge, primary static/verification/checker workers, and low-cost arms of all three `v0.2.0` studies ran on `deepseek/deepseek-v4.1-flash-1214` (while my private engagement workflows also used an auxiliary frontier reasoning model for periodic epoch/chain reviews and incorporated one imported zero-context static audit). The `v0.2.0` studies paired DeepSeek V4.1 Flash against a frontier reasoning Markdown baseline, a length-matched frontier LLM summary, and audited cross-family blinded frontier judges.
 
 ### De-confounded multi-study evaluation (`v0.2.0`)
