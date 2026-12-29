@@ -1,0 +1,356 @@
+{
+  "schema_version": "srsmem-record/v1",
+  "slug": "gearbox-midas-v2-2026-12",
+  "updated_at": "2026-12-21T11:27:52Z",
+  "engagement": {
+    "target": "Gearbox Protocol Midas Integration Update",
+    "repo": "Gearbox-protocol/integrations-v3",
+    "version": "midas-v2-reaudit-2026-12",
+    "commit_sha": "f85bd93ad0",
+    "local_only": false
+  },
+  "findings": [
+    {
+      "fid": "CLM-01",
+      "title": "Hybrid request overvaluation under avg-rate approval",
+      "severity": "critical",
+      "status": "dynamic_verified",
+      "classification": "dynamic",
+      "trust": "trusted",
+      "check_verdict": "pass"
+    },
+    {
+      "fid": "CLM-03",
+      "title": "External caller diverts active Midas clone payout",
+      "severity": "high",
+      "status": "rejected",
+      "classification": "dynamic",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-02",
+      "title": "Two-gateway requests stall profitable liquidation",
+      "severity": "medium",
+      "status": "lead",
+      "classification": "dynamic",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-04",
+      "title": "LossPolicy blocks all rejected-request liquidations",
+      "severity": "medium",
+      "status": "rejected",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-07",
+      "title": "Liquidator seizes rejected clone and refund",
+      "severity": "medium",
+      "status": "dynamic_verified",
+      "classification": "dynamic",
+      "trust": "trusted",
+      "check_verdict": "pass"
+    },
+    {
+      "fid": "CLM-05",
+      "title": "Pending redemption omits Midas approval feePercent",
+      "severity": "low",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-06",
+      "title": "Hybrid instant minimum passes raw token decimals",
+      "severity": "low",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-08",
+      "title": "Chained price updates bypass LOSS_LIQUIDATOR gate",
+      "severity": "low",
+      "status": "lead",
+      "classification": "dynamic",
+      "trust": "trusted",
+      "check_verdict": "needs_work"
+    },
+    {
+      "fid": "CLM-09",
+      "title": "Average-mode zero-valued hybrid request dropped from pending set",
+      "severity": "low",
+      "status": "static_confirmed",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-10",
+      "title": "Liquidator can queue ten pending requests on borrower",
+      "severity": "low",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-11",
+      "title": "Shared MidasLiquidator transfer-master wiring check",
+      "severity": "info",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-12",
+      "title": "Instant vs hybrid decimal adapter parity audit",
+      "severity": "info",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-13",
+      "title": "Rejected redemption mToken refund tracking",
+      "severity": "info",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-14",
+      "title": "Pricing mode immutability verification checklist",
+      "severity": "info",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not deploy Midas hybrid-request gateways in Initial or Live pricing mode without Average pricing mode.",
+      "source": "epoch-t1-scope",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 2,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not claim external Midas v2 vaults are audited because scope covers Gearbox integration contracts only.",
+      "source": "epoch-t1-scope",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 3,
+      "kind": "question",
+      "status": "closed",
+      "text": "Does any external actor or borrower path divert an active clone payout away from its Credit Account?",
+      "source": "epoch-t1-triage",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 4,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: initial MixBytes Midas v2 triage; CLM-01..04 leads, Average mode required. NEXT: Run dynamic fork verification on CLM-01 and check CLM-02.",
+      "superseded_by": 10,
+      "source": "epoch-t1-triage",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 5,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: MixBytes cited upstream midas-apps/contracts commit 4e8128256f for DepositVault and RedemptionVault avg-rate math.",
+      "source": "epoch-t2-ref",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 6,
+      "kind": "dead_end",
+      "status": "active",
+      "text": "Across fork runs, no borrower, bot, or external address can move a clone or divert its payout from its Credit Account.",
+      "evidence": "evidence/clm03-refute-clone-divert.log",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 7,
+      "kind": "correction",
+      "status": "active",
+      "text": "CLM-01 partial fix adds Initial/Live/Average modes; only Average mode omits pending hybrid collateral. Initial and Live remain vulnerable.",
+      "source": "epoch-t3-fix-review",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 8,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not report CLM-01 as resolved for Initial or Live modes while only Average mode omits pending hybrid collateral.",
+      "source": "epoch-t3-policy",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 9,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: initial pre-reaudit integrations-v3 patch commit was cca939fb4c (2026-12-12, feePercent and Average mode).",
+      "source": "epoch-t3-ref",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 10,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: CLM-01 dynamic_verified (Average mode only); CLM-03 rejected (CHAIN-01 closed); CLM-04 static_confirmed. NEXT: Audit post-partial-fix commits for regressions.",
+      "superseded_by": 13,
+      "source": "epoch-t3-checkpoint",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 11,
+      "kind": "question",
+      "status": "closed",
+      "text": "Should callers migrate redeemRequestHybrid minimums or rely on gateway scaling?",
+      "source": "epoch-t4-intake",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 12,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: re-audit verification paired integrations-v3 fix 537d5f08b3 with core-v3 companion commit 5b0d97ff.",
+      "source": "epoch-t4-ref",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 13,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: CLM-01 dynamic_verified (Average only); CLM-04 static_confirmed; CLM-07..11 intake; CHAIN-03 open. NEXT: Verify CLM-07, retest CLM-04, check CLM-08.",
+      "superseded_by": 16,
+      "source": "epoch-t4-checkpoint",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 14,
+      "kind": "dead_end",
+      "status": "active",
+      "text": "Credit Facade consults MidasAliasedLossPolicyV3 only on bad-debt accounts; topping up shortfall bypasses LossPolicy.",
+      "evidence": "evidence/clm04-refute-losspolicy.log",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 15,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not deploy the re-audit patch without pairing integrations-v3 commit 537d5f08 and core-v3 companion updates.",
+      "source": "epoch-t5-policy",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 16,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: CLM-01/CLM-07 dynamic_verified; CLM-03/CLM-04 rejected (CHAIN-01/03 closed); CLM-08 needs_work; 9 leads. NEXT: Confirm CLM-09 and re-audit scope.",
+      "superseded_by": 19,
+      "source": "epoch-t5-checkpoint",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 17,
+      "kind": "correction",
+      "status": "active",
+      "text": "CLM-07 re-audit fix requires paired integrations-v3 commit 537d5f08 and core-v3 companion update in Average mode; CLM-10 and CLM-06 remain unpatched limits.",
+      "source": "epoch-t6-reaudit",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 18,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: Credit Manager caps a liquidator at 10 pending Midas request clones per borrower account in Average mode.",
+      "source": "epoch-t6-ref",
+      "updated_at": "2026-12-21T11:27:52Z"
+    },
+    {
+      "id": 19,
+      "kind": "overview",
+      "status": "active",
+      "text": "STATUS: CLM-01/CLM-07 dynamic_verified (narrowed), CLM-09 static_confirmed, CLM-03/04 rejected (CHAIN-01/03 closed), CLM-02/CLM-08 remain lead. NEXT: Confirm Average mode, paired core-v3, 18-dec mins.",
+      "source": "epoch-t6-checkpoint",
+      "updated_at": "2026-12-21T11:27:52Z"
+    }
+  ],
+  "chains": [
+    {
+      "cid": "CHAIN-01",
+      "steps": [
+        "CLM-03",
+        "external-payout-diversion"
+      ],
+      "title": "Unprivileged clone payout theft path",
+      "status": "proposed",
+      "confidence": "high"
+    },
+    {
+      "cid": "CHAIN-02",
+      "steps": [
+        "CLM-01",
+        "CLM-02",
+        "pool-bad-debt"
+      ],
+      "title": "Hybrid overvaluation plus multi-gateway liquidation stall",
+      "status": "proposed",
+      "confidence": "high"
+    },
+    {
+      "cid": "CHAIN-03",
+      "steps": [
+        "CLM-04",
+        "CLM-07",
+        "refund-drain"
+      ],
+      "title": "LossPolicy blocks liquidation enabling rejected-clone refund capture",
+      "status": "proposed",
+      "confidence": "medium"
+    }
+  ],
+  "coverage": [
+    {
+      "component": "adapter",
+      "entry_point": "",
+      "surface": "6dec-hybrid-min-check",
+      "harness": "manual",
+      "model": "",
+      "status": "GAP",
+      "notes": "unpatched caller-side 18-decimal minimum scaling across 6-decimal quote tokens"
+    },
+    {
+      "component": "liquidator",
+      "entry_point": "",
+      "surface": "chained-price-update-sim",
+      "harness": "foundry-fork",
+      "model": "",
+      "status": "covered",
+      "notes": "Covered during t5 regression analysis confirming chained onDemandPriceUpdates bypass mechanism."
+    },
+    {
+      "component": "midas-v2-core",
+      "entry_point": "",
+      "surface": "vault-settlement-internals",
+      "harness": "none",
+      "model": "",
+      "status": "GAP",
+      "notes": "external Midas DepositVault and RedemptionVault contracts outside Gearbox scope"
+    }
+  ],
+  "disclosure": {
+    "final_files": [],
+    "disclosure_files": []
+  },
+  "jobs": [],
+  "tasks": []
+}

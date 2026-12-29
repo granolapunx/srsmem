@@ -1,0 +1,143 @@
+{
+  "schema_version": "srsmem-record/v1",
+  "domain": "engineering",
+  "slug": "acme-storage-migration-2026",
+  "updated_at": "2026-12-27T04:00:00Z",
+  "engagement": {
+    "target": "Acme Storage Engine",
+    "repo": "acme/storage-engine",
+    "version": "v3.2",
+    "commit_sha": "a91f4c0",
+    "local_only": false
+  },
+  "findings": [
+    {
+      "fid": "ENG-01",
+      "title": "WAL compaction cuts p99 write latency by 34% under sustained load",
+      "severity": "high",
+      "status": "verified",
+      "classification": "benchmark",
+      "check_verdict": "pass",
+      "source": "benchmark harness",
+      "trust": "trusted"
+    },
+    {
+      "fid": "ENG-02",
+      "title": "Dual-write cutover preserves zero-downtime schema reads",
+      "severity": "medium",
+      "status": "analyzed",
+      "classification": "design",
+      "source": "design review",
+      "trust": "trusted"
+    },
+    {
+      "fid": "ENG-03",
+      "title": "Background checksum scrub avoids I/O starvation on NVMe",
+      "severity": "low",
+      "status": "hypothesis",
+      "classification": "unclassified",
+      "source": "profiling note",
+      "trust": "trusted"
+    },
+    {
+      "fid": "ENG-04",
+      "title": "In-memory bloom cache eliminates cold-start page faults",
+      "severity": "medium",
+      "status": "rejected",
+      "classification": "benchmark",
+      "source": "benchmark harness",
+      "trust": "trusted"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "kind": "overview",
+      "status": "superseded",
+      "superseded_by": 6,
+      "text": "STATUS: benchmarking started. NEXT: run compaction latency suite.",
+      "source": "kickoff log",
+      "updated_at": "2026-12-26T16:00:00Z"
+    },
+    {
+      "id": 2,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not cut over production traffic until integration fault-injection passes.",
+      "source": "release policy",
+      "updated_at": "2026-12-26T17:00:00Z"
+    },
+    {
+      "id": 3,
+      "kind": "correction",
+      "status": "active",
+      "text": "ENG-01 gain applies to sequential batch writes; random 4KB writes improved by 11%.",
+      "source": "bench-rerun-02",
+      "updated_at": "2026-12-27T02:15:00Z"
+    },
+    {
+      "id": 4,
+      "kind": "dead_end",
+      "status": "active",
+      "text": "ENG-04 rejected: cold-start faults come from mmap index load, not bloom misses.",
+      "source": "profile trace",
+      "evidence": "traces/eng04-profile.txt",
+      "updated_at": "2026-12-27T01:30:00Z"
+    },
+    {
+      "id": 5,
+      "kind": "question",
+      "status": "active",
+      "text": "Awaiting sign-off on rollback window duration before scheduling canary.",
+      "source": "release checklist",
+      "updated_at": "2026-12-27T03:00:00Z"
+    },
+    {
+      "id": 6,
+      "kind": "overview",
+      "status": "active",
+      "text": "STATUS: ENG-01 verified (benchmark), ENG-02 analyzed (design), ENG-04 rejected. NEXT: run integration fault-injection for ENG-02 before canary approval.",
+      "source": "engineering checkpoint",
+      "updated_at": "2026-12-27T04:00:00Z"
+    }
+  ],
+  "chains": [
+    {
+      "cid": "CHAIN-01",
+      "steps": ["ENG-04", "cold-start SLA"],
+      "title": "Bloom cache cold-start fix path",
+      "status": "proposed",
+      "confidence": "low"
+    },
+    {
+      "cid": "CHAIN-02",
+      "steps": ["ENG-01", "ENG-02", "canary rollout"],
+      "title": "Compaction + dual-write rollout sequence",
+      "status": "proposed",
+      "confidence": "high"
+    }
+  ],
+  "coverage": [
+    {
+      "component": "wal",
+      "surface": "compaction",
+      "harness": "bench-suite",
+      "status": "PASS",
+      "notes": "10/10 runs passed"
+    },
+    {
+      "component": "cutover",
+      "surface": "fault-injection",
+      "harness": "chaos-runner",
+      "status": "GAP",
+      "notes": "network partition test not yet run"
+    }
+  ],
+  "disclosure": {
+    "final_files": ["migration-runbook.md"],
+    "disclosure_files": [],
+    "release_files": ["v3.2-release-notes.md"]
+  },
+  "jobs": [],
+  "tasks": ["fault-injection.md"]
+}

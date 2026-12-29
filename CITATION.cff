@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use srsmem in software or research, please cite this repository."
+title: "srsmem: State-Grounded Semantic Memory for LLM Agents in Security Engagements and Gated Engineering Workflows"
+type: software
+authors:
+  - name: "granolapunx"
+version: 0.2.0
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/granolapunx/srsmem"
+keywords:
+  - LLM agents
+  - semantic memory
+  - state governance
+  - security engagements
+  - engineering workflows
+  - current-state brief
+  - handoff documents
+abstract: >-
+  srsmem is a zero-dependency Python package and CLI (srsmem / sr) providing
+  state-grounded semantic memory for LLM agents in security engagements and
+  gated engineering workflows. It combines a deterministic current-state brief
+  renderer, a gated SQLite record store with lifecycle, runtime-classification,
+  note, and quote-binding checks, and bounded read-only lookups (?mode=ro) to
+  keep fresh sessions coherent without append-only handoff drift or raw-log
+  replay.

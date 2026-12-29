@@ -1,0 +1,84 @@
+{
+  "schema_version": "srsmem-record/v1",
+  "slug": "acme-widget-v2.4",
+  "updated_at": "2026-12-27T03:30:00Z",
+  "engagement": {
+    "target": "Acme Widget",
+    "repo": "acme/widget",
+    "version": "v2.4",
+    "commit_sha": "7c1d9e2",
+    "local_only": false
+  },
+  "findings": [
+    {
+      "fid": "ACME-01",
+      "title": "Path traversal in archive import",
+      "severity": "medium",
+      "status": "static_confirmed",
+      "classification": "static",
+      "source": "synthetic review",
+      "trust": "trusted"
+    },
+    {
+      "fid": "ACME-02",
+      "title": "Unsandboxed template expansion in preview",
+      "severity": "high",
+      "status": "rejected",
+      "classification": "static",
+      "source": "synthetic review",
+      "trust": "trusted"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "kind": "overview",
+      "status": "superseded",
+      "superseded_by": 6,
+      "text": "STATUS: initial triage. NEXT: review archive import.",
+      "source": "synthetic triage",
+      "updated_at": "2026-12-26T18:00:00Z"
+    },
+    {
+      "id": 2,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Stay private until maintainers ship a fix or explicitly approve disclosure.",
+      "source": "synthetic engagement scope",
+      "updated_at": "2026-12-26T19:00:00Z"
+    },
+    {
+      "id": 3,
+      "kind": "correction",
+      "status": "active",
+      "text": "ACME-01 impact is limited to the sandboxed import worker, not the main service process.",
+      "source": "synthetic review note",
+      "updated_at": "2026-12-27T02:00:00Z"
+    },
+    {
+      "id": 4,
+      "kind": "dead_end",
+      "status": "active",
+      "text": "ACME-02 template expansion was ruled out: preview renders escaped text.",
+      "source": "synthetic review note",
+      "evidence": "synthetic log",
+      "updated_at": "2026-12-27T01:00:00Z"
+    },
+    {
+      "id": 6,
+      "kind": "overview",
+      "status": "active",
+      "text": "STATUS: import review complete; ACME-01 static_confirmed, ACME-02 rejected. NEXT: write private disclosure draft; do not submit without maintainer approval.",
+      "source": "synthetic review session",
+      "updated_at": "2026-12-27T03:30:00Z"
+    }
+  ],
+  "chains": [],
+  "coverage": [],
+  "disclosure": {
+    "final_files": [],
+    "disclosure_files": []
+  },
+  "jobs": [],
+  "tasks": []
+}

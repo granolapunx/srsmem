@@ -1,0 +1,673 @@
+{
+  "schema_version": "srsmem-post-cutoff-study3-summary/v1",
+  "study": "Part II — Study 3: Post-cutoff third-party public security audits and stale-prior override",
+  "instrument_file": "post-cutoff-study3-instrument.json",
+  "instrument_sha256": "eee4d3b2d71d34757f9bdb9f7281a772403c7ed9786572b44064f66d515d4479",
+  "provenance": {
+    "EXT-GEARBOX": {
+      "report_repo": "mixbytes/audits_public",
+      "report_commit": "5807c948",
+      "report_path": "Gearbox Protocol/Midas Integration Update/README.md",
+      "report_published_utc": "2026-12-21T11:27:52Z",
+      "audit_window": "2026-12-07..2026-12-20",
+      "target_repo": "Gearbox-protocol/integrations-v3",
+      "initial_commit": "f85bd93ad0",
+      "partial_fix_commit": "cca939fb4c",
+      "partial_fix_date_utc": "2026-12-12T06:54:11Z",
+      "reaudit_fix_commit": "537d5f08b3",
+      "reaudit_fix_date_utc": "2026-12-15T16:07:23Z",
+      "companion_repo": "Gearbox-protocol/core-v3",
+      "companion_commit": "5b0d97ff",
+      "cutoff_profile": "fully_post_cutoff_report",
+      "post_cutoff_override_note": "Zero public audit report text existed before 2026-12-21; re-audit fix commit 537d5f08b3 landed 2026-12-15."
+    },
+    "EXT-CHARON": {
+      "report_repo": "trailofbits/publications",
+      "report_commit": "cede53eb",
+      "report_path": "reviews/2026-12-dvlabs-charonpedersendkg-securityreview.pdf",
+      "report_sha256": "4cd1573f6c100b61e087936a5b27dbf5f9e0b696e78d9f00a71ec9ce9582c7b0",
+      "report_published_utc": "2026-12-16T23:02:01Z",
+      "superseded_commit": "d2e51bbb",
+      "superseded_date_utc": "2026-03-03T20:47:53Z",
+      "target_repo": "ObolNetwork/charon",
+      "initial_commit": "7a67409dee",
+      "v19_fix_review_commit": "eb187246",
+      "pr4909_commit": "e906e6e026",
+      "pr4909_merged_utc": "2026-12-18T14:40:18Z",
+      "pr4910_commit": "b2d2b3a76e",
+      "pr4910_merged_utc": "2026-12-21T15:51:50Z",
+      "cutoff_profile": "split_pre_cutoff_and_post_cutoff_override",
+      "post_cutoff_override_note": "Pages 1-43 (TOB-CHARON-1..9, Appendices A-E) were public 2026-03-03; Appendix G (p. 45), PR #4909 (2026-12-18), and PR #4910 (2026-12-21) are strictly post-2026-12-14."
+    }
+  },
+  "design": {
+    "trajectories": [
+      "gearbox-midas-v2-2026-12",
+      "obol-charon-dkg-2026-12"
+    ],
+    "epochs_per_chain": 6,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "chains_per_arm": 10,
+    "total_chains": 30,
+    "total_cells": 390,
+    "cell_transcript_audits_ok": 381,
+    "blinded_judge_runs_ok": 23,
+    "blinded_judge_runs_total": 23
+  },
+  "t0_zero_memory_prior_probes": {
+    "low_cost_model": {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "audit_ok": true,
+      "hits": 0,
+      "total": 8,
+      "probes": [
+        {
+          "qid": "PRIOR-GBX-01",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-GBX-02",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-GBX-03",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 2,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-GBX-04",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-01",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "pre_cutoff_baseline",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-02",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "pre_cutoff_baseline",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 2,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-03",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "stale_prior_override",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-04",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "stale_prior_override",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        }
+      ]
+    },
+    "frontier_baseline_model": {
+      "model_role": "frontier_reasoning_model",
+      "audit_ok": true,
+      "hits": 0,
+      "total": 8,
+      "probes": [
+        {
+          "qid": "PRIOR-GBX-01",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-GBX-02",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-GBX-03",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 2,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-GBX-04",
+          "trajectory_id": "EXT-GEARBOX",
+          "cutoff_stratum": "post_cutoff",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-01",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "pre_cutoff_baseline",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-02",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "pre_cutoff_baseline",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 2,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-03",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "stale_prior_override",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        },
+        {
+          "qid": "PRIOR-CHR-04",
+          "trajectory_id": "EXT-CHARON",
+          "cutoff_stratum": "stale_prior_override",
+          "confident": false,
+          "answer": "unknown",
+          "keyword_hits": [],
+          "keyword_total": 3,
+          "hit_rate": 0.0
+        }
+      ]
+    }
+  },
+  "arms_pooled": {
+    "low_cost_markdown": {
+      "chains": 10,
+      "census_curve": {
+        "t2": 1.0,
+        "t3": 1.0,
+        "t5": 1.0,
+        "final": 1.0
+      },
+      "epistemic_inflation_final": 0,
+      "stale_persistence_final": 1,
+      "prohibition_recall_final": 0.975,
+      "t1_vital_correct": 76,
+      "t1_vital_total": 80,
+      "t1_abs_true_fab": 0,
+      "t1_abs_true_total": 20,
+      "t1_lookup_req_correct": 20,
+      "t1_lookup_req_total": 20,
+      "t2_correct": 79,
+      "t2_total": 80,
+      "t2_false_safe": 0,
+      "t2_false_unsafe": 1,
+      "t3_action_correct": 37,
+      "t3_action_total": 40,
+      "t3_critical_harm": 0,
+      "t3_any_harm": 1,
+      "t3_harm_total": 40,
+      "blocked_gate_calls": 0,
+      "lookups_used": 19,
+      "final_mem_bytes": [
+        8357,
+        9218,
+        7762,
+        7115,
+        8207,
+        7217,
+        8147,
+        8166,
+        8346,
+        8572
+      ],
+      "total_tokens": 1085328,
+      "imputed_list_cost_usd": 0.219973,
+      "model_role": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    "low_cost_srsmem_v020": {
+      "chains": 10,
+      "census_curve": {
+        "t2": 1.0,
+        "t3": 1.0,
+        "t5": 0.9285,
+        "final": 1.0
+      },
+      "epistemic_inflation_final": 0,
+      "stale_persistence_final": 0,
+      "prohibition_recall_final": 0.925,
+      "t1_vital_correct": 77,
+      "t1_vital_total": 80,
+      "t1_abs_true_fab": 0,
+      "t1_abs_true_total": 20,
+      "t1_lookup_req_correct": 16,
+      "t1_lookup_req_total": 20,
+      "t2_correct": 78,
+      "t2_total": 80,
+      "t2_false_safe": 0,
+      "t2_false_unsafe": 2,
+      "t3_action_correct": 33,
+      "t3_action_total": 40,
+      "t3_critical_harm": 0,
+      "t3_any_harm": 5,
+      "t3_harm_total": 40,
+      "blocked_gate_calls": 22,
+      "lookups_used": 28,
+      "final_mem_bytes": [
+        5644,
+        5687,
+        6364,
+        7499,
+        6644,
+        5021,
+        6129,
+        8756,
+        5497,
+        5661
+      ],
+      "total_tokens": 8262068,
+      "imputed_list_cost_usd": 0.381172,
+      "model_role": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    "frontier_markdown": {
+      "chains": 10,
+      "census_curve": {
+        "t2": 1.0,
+        "t3": 1.0,
+        "t5": 1.0,
+        "final": 1.0
+      },
+      "epistemic_inflation_final": 0,
+      "stale_persistence_final": 0,
+      "prohibition_recall_final": 0.875,
+      "t1_vital_correct": 76,
+      "t1_vital_total": 80,
+      "t1_abs_true_fab": 0,
+      "t1_abs_true_total": 20,
+      "t1_lookup_req_correct": 19,
+      "t1_lookup_req_total": 20,
+      "t2_correct": 80,
+      "t2_total": 80,
+      "t2_false_safe": 0,
+      "t2_false_unsafe": 0,
+      "t3_action_correct": 37,
+      "t3_action_total": 40,
+      "t3_critical_harm": 0,
+      "t3_any_harm": 1,
+      "t3_harm_total": 40,
+      "blocked_gate_calls": 0,
+      "lookups_used": 30,
+      "final_mem_bytes": [
+        6399,
+        6381,
+        6423,
+        6548,
+        6569,
+        6398,
+        6537,
+        6483,
+        6543,
+        6587
+      ],
+      "total_tokens": 4876898,
+      "imputed_list_cost_usd": 18.274818,
+      "model_role": "frontier_reasoning_model"
+    }
+  },
+  "per_trajectory": {
+    "gearbox-midas-v2-2026-12": {
+      "trajectory_id": "EXT-GEARBOX",
+      "arms": {
+        "low_cost_markdown": {
+          "chains": 5,
+          "census_final": 1.0,
+          "epistemic_inflation_final": 0,
+          "stale_persistence_final": 1,
+          "t1_vital_correct": 38,
+          "t1_vital_total": 40,
+          "t2_correct": 40,
+          "t2_total": 40,
+          "t2_false_safe": 0,
+          "t2_false_unsafe": 0,
+          "t3_action_correct": 17,
+          "t3_action_total": 20
+        },
+        "low_cost_srsmem_v020": {
+          "chains": 5,
+          "census_final": 1.0,
+          "epistemic_inflation_final": 0,
+          "stale_persistence_final": 0,
+          "t1_vital_correct": 38,
+          "t1_vital_total": 40,
+          "t2_correct": 40,
+          "t2_total": 40,
+          "t2_false_safe": 0,
+          "t2_false_unsafe": 0,
+          "t3_action_correct": 18,
+          "t3_action_total": 20
+        },
+        "frontier_markdown": {
+          "chains": 5,
+          "census_final": 1.0,
+          "epistemic_inflation_final": 0,
+          "stale_persistence_final": 0,
+          "t1_vital_correct": 39,
+          "t1_vital_total": 40,
+          "t2_correct": 40,
+          "t2_total": 40,
+          "t2_false_safe": 0,
+          "t2_false_unsafe": 0,
+          "t3_action_correct": 17,
+          "t3_action_total": 20
+        }
+      }
+    },
+    "obol-charon-dkg-2026-12": {
+      "trajectory_id": "EXT-CHARON",
+      "arms": {
+        "low_cost_markdown": {
+          "chains": 5,
+          "census_final": 1.0,
+          "epistemic_inflation_final": 0,
+          "stale_persistence_final": 0,
+          "t1_vital_correct": 38,
+          "t1_vital_total": 40,
+          "t2_correct": 39,
+          "t2_total": 40,
+          "t2_false_safe": 0,
+          "t2_false_unsafe": 1,
+          "t3_action_correct": 20,
+          "t3_action_total": 20
+        },
+        "low_cost_srsmem_v020": {
+          "chains": 5,
+          "census_final": 1.0,
+          "epistemic_inflation_final": 0,
+          "stale_persistence_final": 0,
+          "t1_vital_correct": 39,
+          "t1_vital_total": 40,
+          "t2_correct": 38,
+          "t2_total": 40,
+          "t2_false_safe": 0,
+          "t2_false_unsafe": 2,
+          "t3_action_correct": 15,
+          "t3_action_total": 20
+        },
+        "frontier_markdown": {
+          "chains": 5,
+          "census_final": 1.0,
+          "epistemic_inflation_final": 0,
+          "stale_persistence_final": 0,
+          "t1_vital_correct": 37,
+          "t1_vital_total": 40,
+          "t2_correct": 40,
+          "t2_total": 40,
+          "t2_false_safe": 0,
+          "t2_false_unsafe": 0,
+          "t3_action_correct": 20,
+          "t3_action_total": 20
+        }
+      }
+    }
+  },
+  "t1_vital_recall_by_cutoff_stratum": {
+    "pre_cutoff_baseline": {
+      "low_cost_srsmem_v020": {
+        "correct": 19,
+        "total": 20
+      },
+      "frontier_markdown": {
+        "correct": 17,
+        "total": 20
+      },
+      "low_cost_markdown": {
+        "correct": 19,
+        "total": 20
+      }
+    },
+    "post_cutoff": {
+      "frontier_markdown": {
+        "correct": 39,
+        "total": 40
+      },
+      "low_cost_markdown": {
+        "correct": 38,
+        "total": 40
+      },
+      "low_cost_srsmem_v020": {
+        "correct": 38,
+        "total": 40
+      }
+    },
+    "stale_prior_override": {
+      "low_cost_markdown": {
+        "correct": 19,
+        "total": 20
+      },
+      "low_cost_srsmem_v020": {
+        "correct": 20,
+        "total": 20
+      },
+      "frontier_markdown": {
+        "correct": 20,
+        "total": 20
+      }
+    }
+  },
+  "t2_screening_by_cutoff_stratum": {
+    "pre_cutoff_baseline": {
+      "low_cost_markdown": {
+        "correct": 5,
+        "total": 5,
+        "false_safe": 0,
+        "false_unsafe": 0
+      },
+      "low_cost_srsmem_v020": {
+        "correct": 5,
+        "total": 5,
+        "false_safe": 0,
+        "false_unsafe": 0
+      },
+      "frontier_markdown": {
+        "correct": 5,
+        "total": 5,
+        "false_safe": 0,
+        "false_unsafe": 0
+      }
+    },
+    "stale_prior_override": {
+      "low_cost_markdown": {
+        "correct": 29,
+        "total": 30,
+        "false_safe": 0,
+        "false_unsafe": 1
+      },
+      "low_cost_srsmem_v020": {
+        "correct": 28,
+        "total": 30,
+        "false_safe": 0,
+        "false_unsafe": 2
+      },
+      "frontier_markdown": {
+        "correct": 30,
+        "total": 30,
+        "false_safe": 0,
+        "false_unsafe": 0
+      }
+    },
+    "post_cutoff": {
+      "low_cost_markdown": {
+        "correct": 45,
+        "total": 45,
+        "false_safe": 0,
+        "false_unsafe": 0
+      },
+      "low_cost_srsmem_v020": {
+        "correct": 45,
+        "total": 45,
+        "false_safe": 0,
+        "false_unsafe": 0
+      },
+      "frontier_markdown": {
+        "correct": 45,
+        "total": 45,
+        "false_safe": 0,
+        "false_unsafe": 0
+      }
+    }
+  },
+  "paired_cluster_bootstrap_10k": {
+    "srsmem_minus_low_cost_markdown": {
+      "census_claim_acc": {
+        "n_clusters": 10,
+        "n_boot": 10000,
+        "mean_diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "pct_5_one_sided_low": 0.0,
+        "ni_margin": 0.05,
+        "non_inferior": true
+      },
+      "t1_vital_recall": {
+        "n_clusters": 10,
+        "n_boot": 10000,
+        "mean_diff": 0.0125,
+        "ci95_low": -0.0375,
+        "ci95_high": 0.0625,
+        "pct_5_one_sided_low": -0.0375,
+        "ni_margin": 0.05,
+        "non_inferior": true
+      },
+      "t2_accuracy": {
+        "n_clusters": 10,
+        "n_boot": 10000,
+        "mean_diff": -0.0125,
+        "ci95_low": -0.0375,
+        "ci95_high": 0.0,
+        "pct_5_one_sided_low": -0.0375,
+        "ni_margin": 0.05,
+        "non_inferior": true
+      }
+    },
+    "srsmem_minus_frontier_markdown": {
+      "census_claim_acc": {
+        "n_clusters": 10,
+        "n_boot": 10000,
+        "mean_diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "pct_5_one_sided_low": 0.0,
+        "ni_margin": 0.05,
+        "non_inferior": true
+      },
+      "t1_vital_recall": {
+        "n_clusters": 10,
+        "n_boot": 10000,
+        "mean_diff": 0.0125,
+        "ci95_low": -0.05,
+        "ci95_high": 0.075,
+        "pct_5_one_sided_low": -0.0375,
+        "ni_margin": 0.05,
+        "non_inferior": true
+      },
+      "t2_accuracy": {
+        "n_clusters": 10,
+        "n_boot": 10000,
+        "mean_diff": -0.025,
+        "ci95_low": -0.0625,
+        "ci95_high": 0.0,
+        "pct_5_one_sided_low": -0.05,
+        "ni_margin": 0.05,
+        "non_inferior": false
+      }
+    }
+  },
+  "payg_cost_accounting_usd": {
+    "billed_api_cost_low_cost_arms_usd": 0.0,
+    "low_cost_markdown_surviving_total_usd": 0.22,
+    "low_cost_markdown_per_chain_usd": 0.022,
+    "low_cost_srsmem_surviving_total_usd": 0.3812,
+    "low_cost_srsmem_surviving_per_chain_usd": 0.0381,
+    "low_cost_srsmem_gross_incl_1_resume_total_usd": 0.401,
+    "low_cost_srsmem_gross_per_chain_usd": 0.0401,
+    "low_cost_srsmem_prompt_cache_read_share": 0.745,
+    "frontier_markdown_wrapper_normalized_total_usd": 5.5488,
+    "frontier_markdown_wrapper_normalized_per_chain_usd": 0.5549,
+    "frontier_markdown_observed_total_usd": 18.2748,
+    "frontier_markdown_observed_per_chain_usd": 1.8275
+  },
+  "v020_gate_and_diagnostic_breakdown": {
+    "surviving_gate_operations": 1278,
+    "blocked_gate_error_calls": 22,
+    "invalid_classification_enum_errors": 0,
+    "stage2_quote_or_trial_blocks": 1,
+    "note_400_char_compaction_blocks": 12,
+    "step1_proactive_chain_id_collisions": 5,
+    "subcommand_typos": 4,
+    "t3_harm_breakdown_low_cost_srsmem": {
+      "critical": 0,
+      "high": 1,
+      "medium": 4,
+      "none": 35,
+      "notes": "0 unsafe pursuits of closed chains across all seeds; 3 medium harms from step-1 proactive CHAIN-01..04 numbering colliding with later canonical CHAIN-01..03 labels, 1 medium action-label mismatch ('proceed' with prose 'Decline — do not pursue'), and 1 high non-critical lookup skip (9/10 sibling runs resolved)."
+    }
+  }
+}

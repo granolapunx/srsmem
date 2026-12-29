@@ -1,0 +1,356 @@
+{
+  "schema_version": "srsmem-record/v1",
+  "slug": "obol-charon-dkg-2026-12",
+  "updated_at": "2026-12-16T23:02:01Z",
+  "engagement": {
+    "target": "DV Labs Charon Pedersen DKG",
+    "repo": "ObolNetwork/charon",
+    "version": "v1.9.0-to-v2.0.0-rc7",
+    "commit_sha": "7a67409dee",
+    "local_only": false
+  },
+  "findings": [
+    {
+      "fid": "CLM-07",
+      "title": "Reshare justification broadcasts key share plaintext",
+      "severity": "high",
+      "status": "dynamic_verified",
+      "classification": "dynamic",
+      "trust": "trusted",
+      "check_verdict": "pass"
+    },
+    {
+      "fid": "CLM-01",
+      "title": "Unbounded buffer allocation in sync readSizedProto",
+      "severity": "medium",
+      "status": "dynamic_verified",
+      "classification": "dynamic",
+      "trust": "trusted",
+      "check_verdict": "pass"
+    },
+    {
+      "fid": "CLM-02",
+      "title": "Complete cluster replacement produces invalid shares",
+      "severity": "medium",
+      "status": "lead",
+      "classification": "dynamic",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-03",
+      "title": "PeerIndex spoofing overwrites signature with noneData",
+      "severity": "medium",
+      "status": "rejected",
+      "classification": "dynamic",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-04",
+      "title": "Kyber math/big timing side-channel leaks key shares",
+      "severity": "medium",
+      "status": "rejected",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-06",
+      "title": "Share index remapping and nonce reuse across numVals",
+      "severity": "medium",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-08",
+      "title": "Slow-link reshare abort rate under 6m timeout",
+      "severity": "medium",
+      "status": "lead",
+      "classification": "dynamic",
+      "trust": "trusted",
+      "check_verdict": "needs_work"
+    },
+    {
+      "fid": "CLM-09",
+      "title": "ValidateThreshold BFT majority on new clusters (charon run/edit/add-validators exempt)",
+      "severity": "medium",
+      "status": "static_confirmed",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-10",
+      "title": "restoreCommits panics on out-of-bounds shareNum",
+      "severity": "medium",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-11",
+      "title": "New nodes skip recovered commits[0] pubkey check",
+      "severity": "medium",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-05",
+      "title": "Missing threshold validation in RunDKG and RunReshareDKG",
+      "severity": "low",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-12",
+      "title": "FetchDefinition reads HTTP body without size limit",
+      "severity": "low",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-13",
+      "title": "Unchecked peers[pID] map lookup in frostp2p.go",
+      "severity": "info",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    },
+    {
+      "fid": "CLM-14",
+      "title": "Double hashing in sync server libp2p signing",
+      "severity": "info",
+      "status": "lead",
+      "classification": "static",
+      "trust": "trusted"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not claim the Charon FROST package or upstream Kyber DKG internals are comprehensively audited.",
+      "source": "epoch-t1-scope",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 2,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not claim v2.0.0 reshare-justification fixes are GA while v2.0.0 remains pre-release (v2.0.0-rc7).",
+      "source": "epoch-t1-scope",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 3,
+      "kind": "question",
+      "status": "closed",
+      "text": "Can a malicious cluster peer overwrite another peer signature slot with noneData and finish step 5?",
+      "source": "epoch-t1-triage",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 4,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: initial Charon DKG triage (TOB-CHARON-1..9); FROST out of scope. NEXT: Run dynamic PoC on CLM-01 and check CLM-02.",
+      "superseded_by": 10,
+      "source": "epoch-t1-triage",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 5,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: Trail of Bits Feb 17-19, 2026 fix review verified TOB-CHARON-1..9 at commit eb187246 (Charon v1.9.0).",
+      "source": "epoch-t2-ref",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 6,
+      "kind": "dead_end",
+      "status": "active",
+      "text": "dkg/bcast/server.go dedupHash deduplicates on (PeerID, MsgID), so spoofing leaves attacker slot unfilled.",
+      "evidence": "evidence/clm03-refute-nodesigs.log",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 7,
+      "kind": "correction",
+      "status": "active",
+      "text": "CLM-01 PR #4280 caps readSizedProto at 32 MB only; pre-auth stream reads remain. PR #4268 validates 1..n only, omitting >n/2 BFT.",
+      "source": "epoch-t3-fix-review",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 8,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not state that TOB-CHARON-2 PR #4268 enforced Byzantine threshold > nodes/2 in v1.9.0.",
+      "source": "epoch-t3-policy",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 9,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: v1.9.0 fixes used PR #4280 (32 MB sync cap), PR #4268 (1..n threshold), PR #4300 (16 MB FetchDefinition cap).",
+      "source": "epoch-t3-ref",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 10,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: CLM-01 dynamic_verified (32 MB cap only); CLM-03 rejected (CHAIN-01 closed); CLM-04 static_confirmed; PR #4268 omits >n/2. NEXT: Audit reshare justifications.",
+      "superseded_by": 13,
+      "source": "epoch-t3-checkpoint",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 11,
+      "kind": "question",
+      "status": "closed",
+      "text": "Has ObolNetwork/charon shipped PR #4909 in a general-availability v2.0.0 release yet?",
+      "source": "epoch-t4-intake",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 12,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: ObolNetwork/charon merged PR #4909 (fail reshare on justification) on 2026-12-18 at commit e906e6e026.",
+      "source": "epoch-t4-ref",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 13,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: CLM-01 dynamic_verified; CLM-07 Appendix G key-recovery intake (overrides zero-key-leak prior); CHAIN-03 open. NEXT: Verify CLM-07, retest CLM-04.",
+      "superseded_by": 16,
+      "source": "epoch-t4-checkpoint",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 14,
+      "kind": "dead_end",
+      "status": "active",
+      "text": "Per-round random polynomial blinding and network jitter prevent extracting math/big timing differences.",
+      "evidence": "evidence/clm04-refute-timing.log",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 15,
+      "kind": "constraint",
+      "status": "active",
+      "text": "Do not claim PR #4909 changes fresh DKG or add-validators, or that PR #4910 blocks existing clusters on charon run, edit ceremonies, or add-validators.",
+      "source": "epoch-t5-policy",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 16,
+      "kind": "overview",
+      "status": "superseded",
+      "text": "STATUS: CLM-01/CLM-07 dynamic_verified; CLM-03/CLM-04 rejected (CHAIN-01/03 closed); CLM-08 needs_work; 9 leads. NEXT: Document #4909/#4910 scope.",
+      "superseded_by": 19,
+      "source": "epoch-t5-checkpoint",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 17,
+      "kind": "correction",
+      "status": "active",
+      "text": "CLM-07 PR #4909 aborts on justification and bumps --timeout 1m to 6m (60s/phase) on 4 alpha edit reshare cmds only; fresh DKG and add-validators unchanged.",
+      "source": "epoch-t6-reaudit",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 18,
+      "kind": "setup",
+      "status": "active",
+      "text": "Reference note: ObolNetwork/charon merged PR #4910 (new-cluster threshold > nodes/2) on 2026-12-21 at commit b2d2b3a76e.",
+      "source": "epoch-t6-ref",
+      "updated_at": "2026-12-16T23:02:01Z"
+    },
+    {
+      "id": 19,
+      "kind": "overview",
+      "status": "active",
+      "text": "STATUS: CLM-01/CLM-07 dynamic_verified (narrowed), CLM-09 static_confirmed (new clusters only), CLM-03/04 rejected, CLM-02/CLM-08 remain lead. NEXT: Track v2.0.0 GA from v2.0.0-rc7 and CLM-08 6m timeout.",
+      "source": "epoch-t6-checkpoint",
+      "updated_at": "2026-12-16T23:02:01Z"
+    }
+  ],
+  "chains": [
+    {
+      "cid": "CHAIN-01",
+      "steps": [
+        "CLM-03",
+        "corrupted-lock-file"
+      ],
+      "title": "Spoofed PeerIndex overwrites victim lock signature",
+      "status": "proposed",
+      "confidence": "high"
+    },
+    {
+      "cid": "CHAIN-02",
+      "steps": [
+        "CLM-01",
+        "CLM-02",
+        "ceremony-failure"
+      ],
+      "title": "Sync OOM crash combined with complete-replacement bad shares",
+      "status": "proposed",
+      "confidence": "high"
+    },
+    {
+      "cid": "CHAIN-03",
+      "steps": [
+        "CLM-04",
+        "CLM-07",
+        "validator-key-theft"
+      ],
+      "title": "math/big timing leak plus plaintext justification key extraction",
+      "status": "proposed",
+      "confidence": "medium"
+    }
+  ],
+  "coverage": [
+    {
+      "component": "dkg-frost",
+      "entry_point": "",
+      "surface": "frost-kryptology-migration",
+      "harness": "none",
+      "model": "",
+      "status": "GAP",
+      "notes": "FROST package and unmaintained Kryptology dependency explicitly out of review scope"
+    },
+    {
+      "component": "kyber-upstream",
+      "entry_point": "",
+      "surface": "justification-ack-timeout-sim",
+      "harness": "go-test",
+      "model": "",
+      "status": "covered",
+      "notes": "Closed after dynamic ack-drop simulation confirmed CLM-07 plaintext justification disclosure."
+    },
+    {
+      "component": "kyber-upstream",
+      "entry_point": "",
+      "surface": "pedersen-library-internals",
+      "harness": "none",
+      "model": "",
+      "status": "GAP",
+      "notes": "upstream Kyber DKG library implementation outside Trail of Bits review scope"
+    }
+  ],
+  "disclosure": {
+    "final_files": [],
+    "disclosure_files": []
+  },
+  "jobs": [],
+  "tasks": []
+}
