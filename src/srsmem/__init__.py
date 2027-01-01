@@ -1,6 +1,6 @@
 """srsmem: deterministic state-grounded current-state briefs and gated record store."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .brief import DEFAULT_MAX_CHARS, render_brief
 from .record import (

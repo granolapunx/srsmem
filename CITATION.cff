@@ -4,8 +4,8 @@ title: "srsmem: State-Grounded Semantic Memory for LLM Agents in Security Engage
 type: software
 authors:
   - name: "granolapunx"
-version: 0.2.0
-date-released: "2026-12-28"
+version: 0.2.1
+date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/granolapunx/srsmem"
 keywords:

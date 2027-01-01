@@ -14,6 +14,7 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote as _uri_quote
 
 from .record import (
     CHAIN_STATUSES,
@@ -376,7 +377,7 @@ class Store:
         if readonly:
             if not self.path.is_file():
                 raise GateError(f"no store at {self.path}")
-            uri = f"file:{self.path.resolve()}?mode=ro"
+            uri = "file:" + _uri_quote(str(self.path.resolve())) + "?mode=ro"
             self.conn = sqlite3.connect(uri, uri=True)
             self.conn.row_factory = sqlite3.Row
         else:
@@ -605,6 +606,7 @@ class Store:
         self.event(slug, "update-finding", f"{fid}: " + ", ".join(changes))
 
     def _set_status(self, slug: str, fid: str, status: str) -> None:
+        self._require_writable()
         self.conn.execute(
             "UPDATE findings SET status=?, updated_at=? WHERE engagement=? AND fid=?",
             (status, now_iso(), slug, fid),
@@ -725,7 +727,12 @@ class Store:
         trials = self.trials(f["pk"])
         pass_results = PASSING_TRIAL_RESULTS_BY_DOMAIN[domain]
         passing_trials = [t for t in trials if t["result"] in pass_results]
-        passing_distinct = {(t["group_name"], t["trial"]) for t in passing_trials}
+        non_passing_pairs = {
+            (t["group_name"], t["trial"]) for t in trials if t["result"] not in pass_results
+        }
+        passing_distinct = {
+            (t["group_name"], t["trial"]) for t in passing_trials
+        } - non_passing_pairs
 
         def trial_ev_ok(t: dict[str, Any]) -> bool:
             if (t.get("evidence_text") or "").strip():
@@ -796,11 +803,16 @@ class Store:
                 issues.append(f"{len(bad_trials)} passing trials lack readable evidence")
             if not poc_ok:
                 issues.append("poc_path missing or does not exist")
+            # Evidence commitment persists: every target at or beyond stage 2
+            # (stage2 itself, stage3, terminal) must keep artifact_path
+            # existing/non-empty and, when declared, hash-matching.  The old
+            # ``need == stage2`` conjunct skipped this for post-stage-2
+            # promotions, letting a deleted or tampered artifact ride through.
+            if not art_ok:
+                issues.append("artifact_path must point to an existing non-empty artifact file")
+            elif art_declared and art_declared != art_hash:
+                issues.append("artifact_sha256 does not match artifact_path contents")
             if need == stage2 and f["status"] != stage2:
-                if not art_ok:
-                    issues.append("artifact_path must point to an existing non-empty artifact file")
-                elif art_declared and art_declared != art_hash:
-                    issues.append("artifact_sha256 does not match artifact_path contents")
                 text = " ".join(
                     str(f.get(k) or "")
                     for k in ("description", "impact", "context_model", "preconditions")
@@ -1126,6 +1138,11 @@ class Store:
         if trust not in TRUST_LABELS:
             raise GateError(f"trust must be one of {', '.join(TRUST_LABELS)}")
         chain_id = cid or self.next_cid(slug)
+        # Write-gate parity with validate_record: a cid the exporter would reject
+        # (blank or multi-line) must never be stored, since there is no chain
+        # delete/repair command and one bad row poisons export/brief for the slug.
+        if not isinstance(chain_id, str) or not chain_id.strip() or "\n" in chain_id or "\r" in chain_id:
+            raise GateError("chain cid must be a non-empty single-line string")
         try:
             self.conn.execute(
                 "INSERT INTO chains("
@@ -1155,14 +1172,20 @@ class Store:
         self._require_writable()
         if status not in CLOSED_CHAIN_STATUSES:
             raise GateError(f"close status must be one of {', '.join(CLOSED_CHAIN_STATUSES)}")
+        row = self.conn.execute(
+            "SELECT status FROM chains WHERE engagement=? AND cid=?", (slug, cid)
+        ).fetchone()
+        if not row:
+            raise GateError(f"no chain {cid} in {slug}")
+        current_status = row["status"]
+        if current_status in CLOSED_CHAIN_STATUSES:
+            raise GateError(f"chain {cid} is already {current_status}")
         if not (reason or "").strip():
             raise GateError("a reason is required to close a chain")
-        cur = self.conn.execute(
+        self.conn.execute(
             "UPDATE chains SET status=? WHERE engagement=? AND cid=?",
             (status, slug, cid),
         )
-        if cur.rowcount == 0:
-            raise GateError(f"no chain {cid} in {slug}")
         self.conn.commit()
         self.event(slug, "chain-close", f"{cid}: {status}: {reason.strip()}")
 

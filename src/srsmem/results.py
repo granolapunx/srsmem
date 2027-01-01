@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .record import _reject_json_constant, _reject_nonfinite
+
 REQUIRED_TOP = ("config", "per_arm", "paired_diff_vital_minus_handoff", "usage")
 
 LIMITATIONS = (
@@ -44,6 +46,10 @@ def _bar_metric(node: dict, rate: str) -> str:
 
 
 def render_summary(data: dict) -> str:
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"results JSON must be an object, got {type(data).__name__}"
+        )
     for key in REQUIRED_TOP:
         if key not in data:
             raise ValueError(f"results JSON is missing required key {key!r}")
@@ -289,4 +295,17 @@ def render_summary(data: dict) -> str:
 
 
 def load_summary(path: Path | str) -> dict:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    data = json.loads(
+        Path(path).read_text(encoding="utf-8"), parse_constant=_reject_json_constant
+    )
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"results JSON must be an object, got {type(data).__name__}"
+        )
+    # ``parse_constant`` only sees the bare tokens NaN/Infinity/-Infinity, so a
+    # finite-looking magnitude literal such as ``1e400`` decodes to ``inf`` and
+    # would otherwise render as ``inf``/``nan`` text and be blessed by
+    # ``results --check``.  Sweep the parsed document for non-finite floats so
+    # the strict-JSON gate fails closed (exit 2) like the record gate does.
+    _reject_nonfinite(data, "summary")
+    return data

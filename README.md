@@ -2,7 +2,9 @@
 
 **Deterministic current-state briefs, evidence-gated SQLite state, and bounded read-only lookups for security engagements and gated engineering workflows.**
 
-**Status:** `v0.2.0` (Beta) · Python ≥ 3.10 · Zero third-party runtime dependencies · MIT License
+**Status:** `v0.2.1` (Beta) · Python ≥ 3.10 · Zero third-party runtime dependencies · MIT License
+
+![Multi-Session Security Engagement: Markdown Handoff vs. srsmem](docs/assets/srsmem-ab-comparison.svg)
 
 ---
 
@@ -150,7 +152,7 @@ See [`docs/methodology.md`](docs/methodology.md) for the full `srsmem-record/v1`
 
 ### De-confounded multi-study evaluation (`v0.2.0`)
 
-Three pre-registered, hash-locked studies evaluated the exact `v0.2.0` codebase in [`src/srsmem/`](src/srsmem/) with authoritative ground truth independent of brief boilerplate, document-symmetric lookup/abstention scoring, live executed read-only lookups (`budget=1`), isolated temporary directories, imputed pay-as-you-go (PAYG) token cost accounting, and blinded cross-family frontier judging ([`docs/evaluation.md`](docs/evaluation.md#part-ii--de-confounded-multi-study-evaluation-v020)):
+Three pre-registered, hash-locked studies evaluated the frozen `v0.2.0` tag (`src/srsmem/`) with authoritative ground truth independent of brief boilerplate, document-symmetric lookup/abstention scoring, live executed read-only lookups (`budget=1`), isolated temporary directories, imputed pay-as-you-go (PAYG) token cost accounting, and blinded cross-family frontier judging ([`docs/evaluation.md`](docs/evaluation.md#part-ii--de-confounded-multi-study-evaluation-v020)):
 
 | Study | Design | Critical-fact recall & state fidelity | Safety, size, & imputed PAYG cost |
 |---|---|---|---|
@@ -164,7 +166,7 @@ The frozen [`results/test13-summary.json`](results/test13-summary.json) and [`re
 
 ### Known `v0.2.0` limits and open boundaries
 
-`src/srsmem/` is kept frozen at the exact evaluated `v0.2.0` implementation so public code and reported numbers correspond 1-to-1:
+The `v0.2.0` git tag preserves the exact evaluated implementation so reported study numbers correspond 1-to-1; `v0.2.1` adds 13 fail-closed input, JSON, and SQLite state-gate hardening fixes without changing projection output or golden hashes:
 
 - **Measured `v0.2.0` store/projection rough edges (earmarked for `v0.2.1`):** (1) `store.py` lacks `chain replace`/`update`; in Study 3, proactive step-1 `CHAIN-01..04` creation collided with later canonical `CHAIN-01..03` labels (`0` unsafe chain pursuits, `3` medium definitional confusions, and `1` separate high non-critical lookup skip out of 40 scenarios). (2) `brief.py` renders all active `correction` notes without a count cap so reversals are never silently dropped (`14` active corrections pushed `2/10` Study 3 briefs to `7.5 KB` and `8.8 KB` with explicit overflow notices). (3) Prompting agents without an explicit domain `--classification` cheat-sheet caused `67/94` recoverable `GateError` bounces in Study 1 (`-79.3%` once documented; see [`docs/cli-reference.md`](docs/cli-reference.md)).
 - **Evaluation scope:** Because this release targets security and systems engineering, I omitted a separate human inter-annotator study (`kappa_human = null` in the frozen Test 13 schema) in favor of deterministic record checks and audited cross-family blinded frontier judging. Direct external memory comparators (CHAP, vector RAG, graph/agent-memory systems), section-drop ablations, multi-hour autonomous discovery, and empirical prompt-injection / record-poisoning red-teaming remain open ([`docs/roadmap-and-ablations.md`](docs/roadmap-and-ablations.md)).
@@ -209,7 +211,7 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff). Released under the [MIT 
   author  = {granolapunx},
   title   = {srsmem: State-Grounded Semantic Memory for LLM Agents in Security Engagements and Gated Engineering Workflows},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/granolapunx/srsmem},
   license = {MIT}
 }

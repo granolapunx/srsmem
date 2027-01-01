@@ -2,6 +2,40 @@
 
 All notable changes to the public `srsmem` package are documented here.
 
+## `v0.2.1` — 2026-12-31
+
+Fail-closed input, strict-JSON, and SQLite state-gate hardening release plus an
+architecture comparison diagram in `README.md`. Projection formatting, brief
+content, and all `v0.2.0` golden SHA-256 hashes remain unchanged; the `v0.2.0`
+git tag stays pinned to the exact evaluated codebase reported in
+`docs/evaluation.md`.
+
+### Fixed & Hardened
+- **Slug traversal and newline smuggling (`src/srsmem/cli.py`, `src/srsmem/record.py`):**
+  validate engagement slugs before creating directories or opening stores,
+  rejecting path traversal segments and embedded/trailing `\n` or `\r`
+  characters.
+- **Strict JSON, overflow, and UTF-16 surrogate gates (`src/srsmem/record.py`, `src/srsmem/results.py`):**
+  reject `NaN`, `Infinity`, numeric overflows (such as `1e400`), non-object
+  summary JSON files, and lone UTF-16 surrogates in record keys or values
+  fail-closed at parse, validation, and canonical-hash boundaries.
+- **Read-only SQLite URI escaping and write guards (`src/srsmem/store.py`):**
+  percent-encode file paths in `file:...?mode=ro` URIs and enforce
+  `_require_writable()` in internal status updates (`_set_status`).
+- **Trial, stage-2 artifact, and chain state gates (`src/srsmem/store.py`):**
+  subtract conflicting non-passing trials for the same `(group, trial)` pair
+  during promotion accounting, persist `artifact_path` existence and
+  `artifact_sha256` verification across all promotions at or beyond stage 2,
+  enforce single-line non-empty chain IDs on write to match export validation,
+  and block double-closing already-closed chains.
+- **Regression suite (`tests/test_adv_*.py`):** added 13 adversarial test
+  modules (70 new test cases, 111 total) covering all hardened boundaries.
+
+### Documentation
+- Added the Markdown Handoff vs. `srsmem` architecture comparison diagram
+  (`docs/assets/srsmem-ab-comparison.svg` and editable
+  `docs/assets/srsmem-ab-comparison.excalidraw`) and embedded it in `README.md`.
+
 ## `v0.2.0` — 2026-12-28
 
 First complete public release of the projection renderer, deterministic SQLite
@@ -41,7 +75,7 @@ record store, bounded read-only lookup layer, dual-domain (`security` +
   four-confound sensitivity audit (Part I of `docs/evaluation.md`), and three
   de-confounded `v0.2.0` follow-up studies (Part II of `docs/evaluation.md`).
 
-### Planned for `v0.2.1` / `v0.3.0`
+### Planned for `v0.2.2` / `v0.3.0`
 - `sr chain replace` / `sr chain update` to avoid proactive step-1 chain-ID
   collisions.
 - Claim-linked correction supersession / compaction guidance to bound

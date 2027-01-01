@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -101,6 +102,68 @@ def _trust(obj: dict, field: str) -> None:
     _need(trust in TRUST_LABELS, f"{field}.trust must be one of {', '.join(TRUST_LABELS)}")
 
 
+def _reject_json_constant(token: str) -> None:
+    """``json.loads`` hook: bare NaN/Infinity/-Infinity are not strict JSON."""
+    raise ValueError(f"non-standard JSON constant {token} is not allowed")
+
+
+def _reject_nonfinite(value, where: str) -> None:
+    """Reject NaN/Infinity floats anywhere in a record.
+
+    A validated record must hash to strict, re-parseable JSON; the canonical
+    emitter therefore refuses non-finite floats, so the validation gate has to
+    refuse them first (fail closed with a field-specific message).
+    """
+    stack = [(value, where)]
+    seen: set[int] = set()
+    while stack:
+        item, path = stack.pop()
+        if isinstance(item, float):
+            _need(math.isfinite(item), f"{path} is {item!r}; only finite JSON numbers are allowed")
+        elif isinstance(item, (dict, list)):
+            if id(item) in seen:
+                continue
+            seen.add(id(item))
+            if isinstance(item, dict):
+                for key, val in item.items():
+                    stack.append((val, f"{path}.{key}"))
+            else:
+                for idx, val in enumerate(item):
+                    stack.append((val, f"{path}[{idx}]"))
+
+
+def _has_lone_surrogate(text: str) -> bool:
+    return any(0xD800 <= ord(ch) <= 0xDFFF for ch in text)
+
+
+def _reject_surrogates(value, where: str) -> None:
+    """Reject lone UTF-16 surrogates anywhere in a record's keys or values."""
+    stack = [(value, where)]
+    seen: set[int] = set()
+    while stack:
+        item, path = stack.pop()
+        if isinstance(item, str):
+            _need(
+                not _has_lone_surrogate(item),
+                f"{path} contains a lone UTF-16 surrogate",
+            )
+        elif isinstance(item, (dict, list, tuple)):
+            if id(item) in seen:
+                continue
+            seen.add(id(item))
+            if isinstance(item, dict):
+                for key, val in item.items():
+                    if isinstance(key, str):
+                        _need(
+                            not _has_lone_surrogate(key),
+                            f"{path} contains a lone UTF-16 surrogate in a key",
+                        )
+                    stack.append((val, f"{path}.{key}"))
+            else:
+                for idx, val in enumerate(item):
+                    stack.append((val, f"{path}[{idx}]"))
+
+
 def validate_record(record: dict) -> dict:
     """Validate one parsed record and return it unchanged.
 
@@ -108,6 +171,8 @@ def validate_record(record: dict) -> dict:
     duplicate-ID, status, or ambiguity problem.
     """
     _need(isinstance(record, dict), "record must be a JSON object")
+    _reject_nonfinite(record, "record")
+    _reject_surrogates(record, "record")
 
     version = record.get("schema_version", SCHEMA_VERSION)
     _need(isinstance(version, str), "schema_version must be a string")
@@ -121,6 +186,7 @@ def validate_record(record: dict) -> dict:
 
     slug = _string(record.get("slug"), "slug", required=True, allow_empty=False)
     _need(bool(SLUG_RE.match(slug)), f"slug {slug!r} must match {SLUG_RE.pattern}")
+    _need("\n" not in slug and "\r" not in slug, f"slug {slug!r} must be one line")
 
     eng = record.get("engagement")
     _need(isinstance(eng, dict), "engagement must be an object")
@@ -257,15 +323,24 @@ def load_record(path: Path | str) -> dict:
     except OSError as exc:
         raise RecordError(f"cannot read record {p}: {exc}") from exc
     try:
-        data = json.loads(text)
-    except json.JSONDecodeError as exc:
+        data = json.loads(text, parse_constant=_reject_json_constant)
+    except ValueError as exc:  # includes json.JSONDecodeError and rejected NaN/Infinity
         raise RecordError(f"invalid JSON in {p}: {exc}") from exc
     return validate_record(data)
 
 
 def canonical_json(record: dict) -> str:
-    """Canonical JSON: sorted keys, compact separators, UTF-8 text, no trailing newline."""
-    return json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    """Canonical JSON: sorted keys, compact separators, UTF-8 text, no trailing newline.
+
+    Non-finite floats are refused (``allow_nan=False``) so the digest input is
+    always strict JSON that other tooling can re-parse and re-verify.  Lone
+    UTF-16 surrogates are refused up front so encoding to UTF-8 fails closed
+    with ``RecordError`` instead of ``UnicodeEncodeError``.
+    """
+    _reject_surrogates(record, "record")
+    return json.dumps(
+        record, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    )
 
 
 def canonical_record_sha256(record: dict) -> str:

@@ -19,6 +19,7 @@ from .lookup import (
 )
 from .record import (
     DOMAINS,
+    SLUG_RE,
     RecordError,
     brief_sha256,
     canonical_record_sha256,
@@ -46,7 +47,13 @@ def _paths(args: argparse.Namespace, slug: str) -> tuple[Path, Path]:
     return eng_dir, eng_dir / "store.sqlite"
 
 
+def _validate_slug(slug: str) -> None:
+    if not isinstance(slug, str) or not SLUG_RE.match(slug) or "\n" in slug or "\r" in slug:
+        raise GateError(f"slug {slug!r} must match {SLUG_RE.pattern}")
+
+
 def _open_store(args: argparse.Namespace, slug: str, *, readonly: bool = False) -> tuple[Store, Path]:
+    _validate_slug(slug)
     eng_dir, db = _paths(args, slug)
     return Store(db, readonly=readonly), eng_dir
 
