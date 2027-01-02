@@ -2,6 +2,28 @@
 
 All notable changes to the public `srsmem` package are documented here.
 
+## `v0.2.2` — 2027-01-02
+
+Optional stdlib-safe OpenInference / Arize Phoenix telemetry adapter and
+3-step traced demo. Core `srsmem` keeps zero third-party runtime dependencies
+(`dependencies = []`), and all `v0.2.0` golden projection outputs and SHA-256
+hashes remain unchanged.
+
+### Added
+- **Optional OpenInference / Arize Phoenix telemetry adapter (`src/srsmem/telemetry.py`):**
+  stdlib-safe `TracedStore`, `InMemorySpanRecorder`, `RecordedSpan`, and lazy
+  `configure_phoenix_tracer(...)` emitting OpenInference `CHAIN`, `TOOL`, and
+  `RETRIEVER` spans (including fail-closed `srsmem.gate_passed` / `srsmem.gate_error`
+  attributes on blocked promotions) with zero required runtime dependencies
+  (`dependencies = []` unchanged; optional `phoenix` extra added in `pyproject.toml`).
+- **3-step traced demo (`examples/arize_phoenix_3step_demo.py`):** runnable
+  engineering-profile workflow demonstrating blocked promotion, trial-backed
+  verification, constraint recording, `?mode=ro` lookup, and brief projection
+  in zero-dependency `--json` mode or live `--phoenix` OTLP mode.
+- **Documentation & tests (`README.md`, `docs/assets/srsmem-phoenix-trace.png`, `tests/test_telemetry_openinference.py`):**
+  added Quickstart tracing instructions, a Phoenix trace waterfall screenshot
+  showing a blocked promotion gate, and 10 stdlib unit/integration tests.
+
 ## `v0.2.1` — 2026-12-31
 
 Fail-closed input, strict-JSON, and SQLite state-gate hardening release plus an

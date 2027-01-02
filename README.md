@@ -2,7 +2,7 @@
 
 **Deterministic current-state briefs, evidence-gated SQLite state, and bounded read-only lookups for security engagements and gated engineering workflows.**
 
-**Status:** `v0.2.1` (Beta) · Python ≥ 3.10 · Zero third-party runtime dependencies · MIT License
+**Status:** `v0.2.2` (Beta) · Python ≥ 3.10 · Zero third-party runtime dependencies · MIT License
 
 ![Multi-Session Security Engagement: Markdown Handoff vs. srsmem](docs/assets/srsmem-ab-comparison.svg)
 
@@ -101,6 +101,8 @@ sr --root /tmp/sr-demo brief demo-migration
 sr --root /tmp/sr-demo find demo-migration latency
 ```
 
+Full command syntax, domain classification enums, and exit codes are documented in [`docs/cli-reference.md`](docs/cli-reference.md).
+
 ### 2. Reproduce golden fixtures and run tests (without installing)
 
 ```bash
@@ -116,7 +118,20 @@ PYTHONPATH=src python3 -m srsmem results results/test13-summary.json \
 python3 -m unittest discover -s tests -v
 ```
 
-Full command syntax, domain classification enums, and exit codes are documented in [`docs/cli-reference.md`](docs/cli-reference.md).
+### 3. Trace a 3-step workflow with OpenInference / Arize Phoenix (optional)
+
+When an agent loops on a blocked promotion or misses a lookup across sessions, SQLite state changes are invisible in standard LLM trace viewers. `src/srsmem/telemetry.py` wraps `Store` (`TracedStore`) to emit OpenInference `CHAIN`, `TOOL`, and `RETRIEVER` spans—surfacing exact `GateError` failures, brief sizes, and `?mode=ro` lookup results in Arize Phoenix or any OpenTelemetry backend while keeping `srsmem` core at zero third-party dependencies:
+
+```bash
+# Zero-dependency mode (in-memory OpenInference span recorder -> JSON)
+PYTHONPATH=src python3 examples/arize_phoenix_3step_demo.py --json
+
+# Stream live OTLP spans to Arize Phoenix (optional extra)
+python3 -m pip install -e '.[phoenix]'
+PYTHONPATH=src python3 examples/arize_phoenix_3step_demo.py --phoenix --project-name srsmem-agent-demo
+```
+
+![srsmem 3-step OpenInference trace in Arize Phoenix showing a blocked promotion gate](docs/assets/srsmem-phoenix-trace.png)
 
 ---
 
@@ -166,7 +181,7 @@ The frozen [`results/test13-summary.json`](results/test13-summary.json) and [`re
 
 ### Known `v0.2.0` limits and open boundaries
 
-The `v0.2.0` git tag preserves the exact evaluated implementation so reported study numbers correspond 1-to-1; `v0.2.1` adds 13 fail-closed input, JSON, and SQLite state-gate hardening fixes without changing projection output or golden hashes:
+The `v0.2.0` git tag preserves the exact evaluated implementation so reported study numbers correspond 1-to-1; `v0.2.1` adds 13 fail-closed input, JSON, and SQLite state-gate hardening fixes and `v0.2.2` adds optional OpenInference/Phoenix telemetry without changing projection output or golden hashes:
 
 - **Measured `v0.2.0` store/projection rough edges (earmarked for `v0.2.1`):** (1) `store.py` lacks `chain replace`/`update`; in Study 3, proactive step-1 `CHAIN-01..04` creation collided with later canonical `CHAIN-01..03` labels (`0` unsafe chain pursuits, `3` medium definitional confusions, and `1` separate high non-critical lookup skip out of 40 scenarios). (2) `brief.py` renders all active `correction` notes without a count cap so reversals are never silently dropped (`14` active corrections pushed `2/10` Study 3 briefs to `7.5 KB` and `8.8 KB` with explicit overflow notices). (3) Prompting agents without an explicit domain `--classification` cheat-sheet caused `67/94` recoverable `GateError` bounces in Study 1 (`-79.3%` once documented; see [`docs/cli-reference.md`](docs/cli-reference.md)).
 - **Evaluation scope:** Because this release targets security and systems engineering, I omitted a separate human inter-annotator study (`kappa_human = null` in the frozen Test 13 schema) in favor of deterministic record checks and audited cross-family blinded frontier judging. Direct external memory comparators (CHAP, vector RAG, graph/agent-memory systems), section-drop ablations, multi-hour autonomous discovery, and empirical prompt-injection / record-poisoning red-teaming remain open ([`docs/roadmap-and-ablations.md`](docs/roadmap-and-ablations.md)).
@@ -176,7 +191,7 @@ The `v0.2.0` git tag preserves the exact evaluated implementation so reported st
 ## Repository map
 
 - **Package & tests**
-  - [`src/srsmem/`](src/srsmem/) — stdlib projection renderer (`brief.py`), schema validator & hashing (`record.py`), gated SQLite store (`store.py`), bounded read-only lookups (`lookup.py`), unified `srsmem` / `sr` CLI (`cli.py`), and results renderer (`results.py`)
+  - [`src/srsmem/`](src/srsmem/) — stdlib projection renderer (`brief.py`), schema validator & hashing (`record.py`), gated SQLite store (`store.py`), bounded read-only lookups (`lookup.py`), unified `srsmem` / `sr` CLI (`cli.py`), optional stdlib-safe OpenInference/Phoenix adapter (`telemetry.py`), and results renderer (`results.py`)
   - [`tests/`](tests/) — golden brief/hash tests, fail-closed validation tests, security & engineering gate/lookup round-trip tests, results sync checks, and release link hygiene tests
 - **Documentation (`docs/`)**
   - [`docs/cli-reference.md`](docs/cli-reference.md) — subcommand reference, domain status/classification tables, gate requirements, and exit codes
@@ -188,6 +203,7 @@ The `v0.2.0` git tag preserves the exact evaluated implementation so reported st
   - [`docs/roadmap-and-ablations.md`](docs/roadmap-and-ablations.md) — `v0.2.1`/`v0.3.0` package improvements, external memory-system comparators, and planned ablations
   - [`docs/data-and-reproducibility.md`](docs/data-and-reproducibility.md) & [`docs/release-audit.md`](docs/release-audit.md) — public/private split, reproduction commands, and release leak audit
 - **Examples, results, & repository policies**
+  - [`examples/arize_phoenix_3step_demo.py`](examples/arize_phoenix_3step_demo.py) — runnable 3-step multi-session workflow emitting OpenInference `CHAIN`/`TOOL`/`RETRIEVER` spans (zero-dep `--json` or live `--phoenix` OTLP)
   - [`examples/synthetic-engagement/`](examples/synthetic-engagement/) — fabricated security engagement fixture, golden brief, and `SHA256SUMS`
   - [`examples/synthetic-engineering-workflow/`](examples/synthetic-engineering-workflow/) — fabricated engineering workflow fixture, golden brief, and `SHA256SUMS`
   - [`examples/post-cutoff-gearbox-midas/`](examples/post-cutoff-gearbox-midas/) & [`examples/post-cutoff-obol-charon/`](examples/post-cutoff-obol-charon/) — real-world post-cutoff 14-finding security audit records, rendered briefs, and `SHA256SUMS` from Study 3 (MixBytes `2026-12-21` and Trail of Bits `2026-12-16..21` public disclosures)
@@ -211,7 +227,7 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff). Released under the [MIT 
   author  = {granolapunx},
   title   = {srsmem: State-Grounded Semantic Memory for LLM Agents in Security Engagements and Gated Engineering Workflows},
   year    = {2026},
-  version = {0.2.1},
+  version = {0.2.2},
   url     = {https://github.com/granolapunx/srsmem},
   license = {MIT}
 }
